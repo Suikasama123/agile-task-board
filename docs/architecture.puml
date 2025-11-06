@@ -1,0 +1,98 @@
+@startuml
+!define COMPONENT_BG_COLOR #4A90E2
+!define LOGIC_BG_COLOR #50C878
+!define DATA_BG_COLOR #FF6B6B
+
+skinparam component {
+    BackgroundColor COMPONENT_BG_COLOR
+    BorderColor #2C3E50
+    FontColor white
+    FontSize 12
+}
+
+skinparam package {
+    BackgroundColor #ECF0F1
+    BorderColor #34495E
+    FontSize 14
+}
+
+title Arquitectura del Sistema de Gestión de Tareas Ágil
+
+package "Capa de Presentación" #TECHNOLOGY {
+    [Interfaz de Usuario\n(HTML/CSS)] as UI <<Frontend>> #FFB6C1
+    [Tablero Kanban\nVisual] as Board <<Component>> #COMPONENT_BG_COLOR
+    [Formulario Modal\nde Tareas] as Form <<Component>> #COMPONENT_BG_COLOR
+    [Dashboard de\nMétricas] as Dashboard <<Component>> #COMPONENT_BG_COLOR
+}
+
+package "Capa de Lógica de Negocio" #APPLICATION {
+    [Gestor de\nAutenticación] as Auth <<Manager>> #LOGIC_BG_COLOR
+    [Gestor de\nTablero Kanban] as BoardManager <<Manager>> #LOGIC_BG_COLOR
+    [Gestor de\nTareas] as TaskManager <<Manager>> #LOGIC_BG_COLOR
+    [Gestor de\nMétricas] as MetricsManager <<Manager>> #LOGIC_BG_COLOR
+}
+
+package "Capa de Datos" #DATABASE {
+    [LocalStorage\nAPI] as Storage <<Persistence>> #DATA_BG_COLOR
+    database "Navegador\nLocalStorage" as DB {
+        [tasks]
+        [users]
+        [metrics]
+    }
+}
+
+' Relaciones Capa de Presentación
+UI --> Board : renderiza
+UI --> Form : muestra
+UI --> Dashboard : visualiza
+
+' Relaciones entre Presentación y Lógica
+Board --> BoardManager : usa
+Form --> TaskManager : usa
+Dashboard --> MetricsManager : usa
+UI --> Auth : verifica acceso
+
+' Relaciones en Capa de Lógica
+BoardManager --> TaskManager : consulta tareas
+TaskManager --> MetricsManager : notifica cambios
+Auth --> Storage : valida sesión
+
+' Relaciones con Capa de Datos
+TaskManager --> Storage : CRUD tareas
+BoardManager --> Storage : lee estado
+MetricsManager --> Storage : calcula métricas
+Storage --> DB : persiste
+
+' Notas explicativas
+note right of UI
+    **Frontend Responsivo**
+    - HTML5 semántico
+    - CSS Grid/Flexbox
+    - JavaScript Vanilla
+    - Drag & Drop API
+end note
+
+note right of TaskManager
+    **Lógica Principal**
+    - Crear tareas
+    - Actualizar estado
+    - Asignar usuarios
+    - Validar datos
+end note
+
+note right of Storage
+    **Persistencia Local**
+    - Sin backend
+    - Datos en JSON
+    - Sincronización automática
+end note
+
+legend right
+    |= Color |= Capa |
+    | <#FFB6C1> | Presentación (UI) |
+    | <#4A90E2> | Componentes |
+    | <#50C878> | Lógica de Negocio |
+    | <#FF6B6B> | Datos/Persistencia |
+endlegend
+
+@enduml
