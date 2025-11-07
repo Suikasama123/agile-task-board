@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Agile Task Board - Sistema de Gestión de Tareas</title>
+    <link rel="stylesheet" href="src/styles/board.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="app-header">
+        <div class="container">
+            <h1>🚀 Agile Task Board</h1>
+            <nav>
+                <a href="index.html" class="nav-link active">Tablero</a>
+                <a href="metrics.html" class="nav-link">Métricas</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="container">
+        <!-- Action Bar -->
+        <div class="action-bar">
+            <button id="btnNewTask" class="btn btn-primary">
+                ➕ Nueva Tarea
+            </button>
+            <div class="info">
+                <span id="taskCounter">0 tareas totales</span>
+            </div>
+        </div>
+
+        <!-- Kanban Board -->
+        <div class="kanban-board">
+            <!-- Column: To Do -->
+            <div class="kanban-column" data-status="todo">
+                <div class="column-header">
+                    <h2>📋 To Do</h2>
+                    <span class="task-count" id="count-todo">0</span>
+                </div>
+                <div class="column-content" id="column-todo" data-column="todo">
+                    <!-- Las tareas se agregarán dinámicamente aquí -->
+                </div>
+            </div>
+
+            <!-- Column: In Progress -->
+            <div class="kanban-column" data-status="in-progress">
+                <div class="column-header">
+                    <h2>⚙️ In Progress</h2>
+                    <span class="task-count" id="count-in-progress">0</span>
+                </div>
+                <div class="column-content" id="column-in-progress" data-column="in-progress">
+                    <!-- Las tareas se agregarán dinámicamente aquí -->
+                </div>
+            </div>
+
+            <!-- Column: Done -->
+            <div class="kanban-column" data-status="done">
+                <div class="column-header">
+                    <h2>✅ Done</h2>
+                    <span class="task-count" id="count-done">0</span>
+                </div>
+                <div class="column-content" id="column-done" data-column="done">
+                    <!-- Las tareas se agregarán dinámicamente aquí -->
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="app-footer">
+        <p>GitQuest Ágil - Sprint 1 © 2025</p>
+    </footer>
+
+    <!-- JavaScript -->
+    <script src="src/components/board.js"></script>
+</body>
+</html>
